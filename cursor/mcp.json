@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "chargezen": {
+      "url": "https://mcp.chargezen.com/mcp"
+    },
+    "smartytap": {
+      "url": "https://mcp.chargezen.com/mcp/smartytap"
+    },
+    "concierge": {
+      "url": "https://mcp.chargezen.com/mcp/concierge"
+    },
+    "subscriptions": {
+      "url": "https://mcp.chargezen.com/mcp/subscriptions"
+    },
+    "checkoutos": {
+      "url": "https://mcp.chargezen.com/mcp/checkoutos"
+    },
+    "spark": {
+      "url": "https://mcp.chargezen.com/mcp/spark"
+    }
+  }
+}
