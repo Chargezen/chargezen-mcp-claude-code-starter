@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax-check shell installer
+        run: bash -n scripts/install-claude-mcp.sh
+      - name: Validate cursor/mcp.json and SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import json, re
+          with open("cursor/mcp.json", "r", encoding="utf-8") as fh:
+              cfg = json.load(fh)
+          assert "mcpServers" in cfg and len(cfg["mcpServers"]) >= 1
+          with open("skills/retention-triage/SKILL.md", "r", encoding="utf-8") as fh:
+              skill = fh.read()
+          assert re.search(r"^name:\s*retention-triage\s*$", skill, re.M), "SKILL.md name must match folder"
+          assert "chargezen." in skill, "SKILL.md should cite real chargezen.* MCP tools"
+          print("MCP starter validation OK")
+          PY
